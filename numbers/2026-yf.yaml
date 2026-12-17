@@ -1,25 +1,28 @@
 title: What if 2026 YF hit Earth?
 assumptions:
   size_const:
-    value: 1329
+    value: 1329.229588315684
     unit: kilometer
-    label: Constant in NASA's size-from-brightness formula
+    label: 10^3.1236 km, from NASA's size-from-brightness formula d = 10^(3.1236 -
+      0.5 log10 a - 0.2H)
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   albedo_dark:
     value: 0.05
     unit: ''
-    label: Dark end of a typical range (reflects 5% of light)
+    label: Our assumed dark end (reflects 5% of light), the darkest column of NASA's
+      albedo table
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   albedo_bright:
     value: 0.25
     unit: ''
-    label: Bright end of a typical range (reflects 25% of light)
+    label: Our assumed bright end (reflects 25% of light), a column of NASA's albedo
+      table
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   density:
     value: 3000
     unit: kilogram / meter ** 3
-    label: Assumed bulk density of a rocky asteroid (the value Wiegert et al. 2025
-      used)
+    label: Assumed bulk density of a rocky asteroid (Wiegert et al. 2025, Section
+      II, assume it for 2024 YR4)
     source: https://arxiv.org/abs/2506.11217
   earth_escape:
     value: 11.186
@@ -75,23 +78,23 @@ assumptions:
     label: Tunguska impactor size, large end (NASA)
     source: https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/
   miss_au:
-    value: 0.0215211378718635
+    value: 0.0215421121788042
     unit: astronomical_unit
     label: Closest distance of 2026 YF from Earth (NASA/JPL CAD)
     source: https://ssd-api.jpl.nasa.gov/doc/cad.html
   v_rel:
-    value: 9.4237590213131
+    value: 9.42264741051798
     unit: kilometer / second
     display_unit: mph
     label: Speed of 2026 YF relative to Earth at closest approach (NASA/JPL CAD)
     source: https://ssd-api.jpl.nasa.gov/doc/cad.html
   v_inf:
-    value: 9.41061204136982
+    value: 9.40951168832983
     unit: kilometer / second
     label: Speed of 2026 YF relative to a massless Earth (NASA/JPL CAD)
     source: https://ssd-api.jpl.nasa.gov/doc/cad.html
   h_mag:
-    value: 27.579
+    value: 27.498
     unit: ''
     label: Brightness (absolute magnitude H) of 2026 YF (NASA/JPL CAD)
     source: https://ssd-api.jpl.nasa.gov/doc/cad.html

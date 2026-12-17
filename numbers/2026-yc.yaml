@@ -1,25 +1,28 @@
 title: What if 2026 YC hit Earth?
 assumptions:
   size_const:
-    value: 1329
+    value: 1329.229588315684
     unit: kilometer
-    label: Constant in NASA's size-from-brightness formula
+    label: 10^3.1236 km, from NASA's size-from-brightness formula d = 10^(3.1236 -
+      0.5 log10 a - 0.2H)
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   albedo_dark:
     value: 0.05
     unit: ''
-    label: Dark end of a typical range (reflects 5% of light)
+    label: Our assumed dark end (reflects 5% of light), the darkest column of NASA's
+      albedo table
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   albedo_bright:
     value: 0.25
     unit: ''
-    label: Bright end of a typical range (reflects 25% of light)
+    label: Our assumed bright end (reflects 25% of light), a column of NASA's albedo
+      table
     source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
   density:
     value: 3000
     unit: kilogram / meter ** 3
-    label: Assumed bulk density of a rocky asteroid (the value Wiegert et al. 2025
-      used)
+    label: Assumed bulk density of a rocky asteroid (Wiegert et al. 2025, Section
+      II, assume it for 2024 YR4)
     source: https://arxiv.org/abs/2506.11217
   earth_escape:
     value: 11.186
