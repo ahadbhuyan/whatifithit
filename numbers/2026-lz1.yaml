@@ -1,0 +1,154 @@
+title: What if 2026 LZ1 hit Earth?
+assumptions:
+  size_const:
+    value: 1329
+    unit: kilometer
+    label: Constant in NASA's size-from-brightness formula
+    source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
+  albedo_dark:
+    value: 0.05
+    unit: ''
+    label: Dark end of a typical range (reflects 5% of light)
+    source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
+  albedo_bright:
+    value: 0.25
+    unit: ''
+    label: Bright end of a typical range (reflects 25% of light)
+    source: https://cneos.jpl.nasa.gov/tools/ast_size_est.html
+  density:
+    value: 3000
+    unit: kilogram / meter ** 3
+    label: Assumed bulk density of a rocky asteroid (the value Wiegert et al. 2025
+      used)
+    source: https://arxiv.org/abs/2506.11217
+  earth_escape:
+    value: 11.186
+    unit: kilometer / second
+    label: Earth's escape speed (NASA Earth Fact Sheet)
+    source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+  moon_distance:
+    value: 384400
+    unit: kilometer
+    display_unit: mile
+    label: Average Earth to Moon distance (NASA Moon Fact Sheet)
+    source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+  hiroshima:
+    value: 15
+    unit: kiloton_TNT
+    display_unit: kiloton_TNT
+    sig_figs: 2
+    label: Yield of the Hiroshima bomb (US DOE / OSTI)
+    source: https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm
+  chel_energy:
+    value: 440
+    unit: kiloton_TNT
+    display_unit: kiloton_TNT
+    sig_figs: 2
+    label: Energy of the 2013 Chelyabinsk meteor airburst (NASA JPL)
+    source: https://www.jpl.nasa.gov/news/additional-details-on-the-large-feb-15-fireball-over-russia/
+  chel_size:
+    value: 18
+    unit: meter
+    display_unit: foot
+    sig_figs: 2
+    label: Chelyabinsk meteoroid size (NASA CNEOS, "about 18 meters")
+    source: https://cneos.jpl.nasa.gov/news/fireball_130301.html
+  chel_burst:
+    value: 23.3
+    unit: kilometer
+    display_unit: mile
+    sig_figs: 2
+    label: Chelyabinsk altitude of peak brightness (NASA CNEOS, "23.3 km")
+    source: https://cneos.jpl.nasa.gov/news/fireball_130301.html
+  tung_small:
+    value: 50
+    unit: meter
+    display_unit: foot
+    sig_figs: 2
+    label: Tunguska impactor size, small end (NASA)
+    source: https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/
+  tung_large:
+    value: 80
+    unit: meter
+    display_unit: foot
+    sig_figs: 2
+    label: Tunguska impactor size, large end (NASA)
+    source: https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/
+  miss_au:
+    value: 0.0371026486683474
+    unit: astronomical_unit
+    label: Closest distance of 2026 LZ1 from Earth (NASA/JPL CAD)
+    source: https://ssd-api.jpl.nasa.gov/doc/cad.html
+  v_rel:
+    value: 11.1607780150897
+    unit: kilometer / second
+    display_unit: mph
+    label: Speed of 2026 LZ1 relative to Earth at closest approach (NASA/JPL CAD)
+    source: https://ssd-api.jpl.nasa.gov/doc/cad.html
+  v_inf:
+    value: 11.154341686352
+    unit: kilometer / second
+    label: Speed of 2026 LZ1 relative to a massless Earth (NASA/JPL CAD)
+    source: https://ssd-api.jpl.nasa.gov/doc/cad.html
+  h_mag:
+    value: 25.098
+    unit: ''
+    label: Brightness (absolute magnitude H) of 2026 LZ1 (NASA/JPL CAD)
+    source: https://ssd-api.jpl.nasa.gov/doc/cad.html
+results:
+  chel_hiro:
+    formula: chel_energy / hiroshima
+    sig_figs: 2
+  chel_hiro_round:
+    formula: chel_energy / hiroshima
+    sig_figs: 1
+  miss_distance:
+    formula: miss_au
+    display_unit: mile
+  moon_multiple:
+    formula: miss_au / moon_distance
+    sig_figs: 2
+  impact_speed:
+    formula: sqrt(v_inf ** 2 + earth_escape ** 2)
+    display_unit: mph
+  d_small:
+    formula: size_const / sqrt(albedo_bright) * 10 ** (-h_mag / 5)
+    display_unit: foot
+    sig_figs: 2
+  d_large:
+    formula: size_const / sqrt(albedo_dark) * 10 ** (-h_mag / 5)
+    display_unit: foot
+    sig_figs: 2
+  m_small:
+    formula: density * 4 / 3 * pi * (d_small / 2) ** 3
+    display_unit: short_ton
+  e_small:
+    formula: 0.5 * m_small * impact_speed ** 2
+    sig_figs: 2
+    display_unit: megaton_TNT
+  hiro_small:
+    formula: e_small / hiroshima
+    sig_figs: 2
+  m_large:
+    formula: density * 4 / 3 * pi * (d_large / 2) ** 3
+    display_unit: short_ton
+  e_large:
+    formula: 0.5 * m_large * impact_speed ** 2
+    sig_figs: 2
+    display_unit: megaton_TNT
+  hiro_large:
+    formula: e_large / hiroshima
+    sig_figs: 2
+terms:
+- 2026 LZ1
+- (2026 LZ1)
+literal:
+  chel_year:
+    value: 2013
+    kind: year
+  tung_year:
+    value: 1908
+    kind: year
+  draw_scale:
+    value: 10
+    kind: count

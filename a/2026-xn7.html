@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What if 2026 XN7 hit Earth? Distance, size and impact | What If It Hit</title><meta name="description" content="How close 2026 XN7 comes to Earth, how big it is, and what would happen if it hit."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"><style>
+:root{--paper:#EDE5D3;--ink:#1F1B18;--orange:#FF6C2F;--soft:rgba(31,27,24,.7);--orange-ink:#B8441A;--rule:rgba(31,27,24,.85);
+ --display:'Bricolage Grotesque',sans-serif;--text:'Instrument Sans',system-ui,sans-serif;--edge:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12  0 0 0 0 .1  0 0 0 0 .09  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.32;mix-blend-mode:multiply}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+/* the scene: fixed, printed over the page (multiply), never catches clicks */
+canvas.space{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;mix-blend-mode:multiply}
+.story{position:relative;touch-action:pan-y;cursor:grab}.story.drag{cursor:grabbing}
+.mark{position:fixed;width:26px;height:26px;pointer-events:none;z-index:2}
+.mark:before,.mark:after{content:"";position:absolute;background:var(--ink)}
+.mark:before{left:12px;top:0;width:1.5px;height:26px}.mark:after{top:12px;left:0;height:1.5px;width:26px}
+.mark i{position:absolute;inset:6px;border:1.5px solid var(--ink);border-radius:50%}
+.mark.tl{left:8px;top:8px}.mark.tr{right:8px;top:8px}.mark.bl{left:8px;bottom:8px}.mark.br{right:8px;bottom:8px}
+.masthead{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:baseline;gap:24px;max-width:1240px;margin:0 auto;padding:38px var(--edge) 0}
+.brand{font:700 21px/1 var(--display);font-variation-settings:"wdth" 85;letter-spacing:-.01em;text-decoration:none}
+.masthead p{margin:0;color:var(--soft);font-size:15px}
+.step{position:relative;max-width:1240px;margin:0 auto;padding:0 var(--edge);min-height:118vh;display:flex;align-items:center}
+.step.hero{min-height:calc(100vh - 60px);align-items:flex-end;padding-bottom:9vh}
+.step.spacer{min-height:90vh;align-items:flex-end;padding-bottom:10vh}
+.name{position:relative;z-index:1;margin:0;font:800 clamp(96px,19vw,272px)/.8 var(--display);font-variation-settings:"wdth" 75,"opsz" 96;letter-spacing:-.045em}
+.name span{display:block}
+.when{position:relative;z-index:3;max-width:30em;margin:34px 0 0 -16px;padding:12px 16px;background:var(--paper);font-size:clamp(19px,1.7vw,23px);line-height:1.45}
+.count{font-variant-numeric:tabular-nums;font-weight:600}
+/* panels: ink-ruled paper cards that sit above the scene */
+.panel{position:relative;z-index:3;width:min(480px,100%);background:#F5EFE2;border:1.5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:22px 26px 22px;cursor:auto}
+.panel:after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--orange);border-bottom:1.5px solid var(--ink)}
+.panel .no{display:inline-block;margin-top:6px}
+/* a paper wash over the scene on the text side, so the panels stand clear of it */
+.scrim{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(237,229,211,.92) 0,rgba(237,229,211,.7) 34%,rgba(237,229,211,0) 52%)}
+.panel .no{font:600 13px var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
+.panel h2{margin:6px 0 0;font:700 clamp(30px,3vw,40px)/1.05 var(--display);font-variation-settings:"wdth" 85;letter-spacing:-.02em}
+.panel p{margin:12px 0 0;font-size:16px}.panel .lead{color:rgba(31,27,24,.78)}
+.facts{display:grid;gap:0}
+.fact{padding:14px 0;border-bottom:1px solid var(--rule)}.fact:last-child{border-bottom:0}
+.fact b{display:block;min-height:1em;font:700 clamp(32px,3.6vw,48px)/1 var(--display);font-variation-settings:"wdth" 80;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.fact > span:not(.sr){display:block;margin-top:6px;font-size:15px;color:var(--soft)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* labels in the 3D scene: real text, placed on their 3D point every frame and kept on screen */
+.lbls{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;opacity:0;font:500 15px/1.25 var(--text);color:var(--ink);white-space:nowrap;text-shadow:0 0 2px var(--paper),0 0 5px var(--paper),0 0 9px var(--paper);will-change:transform,opacity}
+.lbl.wrap{white-space:normal;width:max-content;max-width:190px;text-align:center}
+/* the caption that stays with the impact picture */
+.imag{position:relative;z-index:3;margin:0;max-width:24em;padding:9px 14px;background:var(--paper);border:1.5px solid var(--ink);font:600 15px/1.35 var(--text)}
+.imag b{color:var(--orange-ink)}
+.cap{margin:12px 0 0;font-size:14px!important;color:var(--soft)}
+.slider{margin:14px 0 4px}
+.slider .ends{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:6px 0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:var(--orange);border:2.5px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--orange);border:2.5px solid var(--ink)}
+.now{font:700 clamp(24px,2.3vw,30px)/1.15 var(--display)!important;font-variation-settings:"wdth" 85;letter-spacing:-.015em}
+.dots{width:100%;display:block;margin-top:16px}
+.key{display:flex;gap:8px 22px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:var(--soft)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+/* spin and zoom controls */
+.ctl{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);z-index:7;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);transition:opacity .3s}
+.ctl button{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 20px/1 var(--display);cursor:pointer}
+.ctl button:hover{background:var(--orange)}
+.ctl.off{opacity:0;pointer-events:none}
+.snd{position:fixed;top:30px;right:48px;z-index:8;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);color:var(--ink);font:600 13px var(--text);cursor:pointer}
+.snd{transition:opacity .25s}.snd.under,.ctl.under{opacity:0;pointer-events:none}.snd:hover{background:var(--orange)}.snd svg{width:18px;height:18px}.snd .w{opacity:0}.snd[aria-pressed=true] .w{opacity:1}.snd .x{opacity:1}.snd[aria-pressed=true] .x{opacity:0}
+/* after the story: solid paper that covers the scene */
+.after{position:relative;z-index:4;background:var(--paper);border-top:2.5px solid var(--ink)}
+.after .in{max-width:1240px;margin:0 auto;padding:0 var(--edge) 96px}
+.short{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:20px 48px;padding:40px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.short strong{font:700 clamp(24px,2.4vw,32px)/1.15 var(--display);font-variation-settings:"wdth" 85;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:4px;text-underline-offset:6px}
+.short:hover strong{text-decoration-color:var(--ink)}
+.sources{display:grid;grid-template-columns:minmax(220px,1fr) 2.4fr;gap:20px 48px;padding:40px 0 0;font-size:14px;color:var(--soft)}
+.sources h3{margin:0;font:600 15px var(--text);color:var(--ink)}
+.sources ul{margin:0;padding:0;list-style:none;columns:2;column-gap:40px}.sources li{break-inside:avoid;margin:0 0 8px}
+/* no 3D (WebGL or the 3D files failed): plain cards, nothing that talks about drawings */
+.nogl .space,.nogl .ctl,.nogl .scrim,.nogl .snd,.nogl .lbls,.nogl .drawn,.nogl .spacer{display:none}
+.nogl .step{min-height:auto;padding-top:48px;padding-bottom:48px}.nogl .step.hero{min-height:auto;padding-top:12vh}
+@media (max-width:820px){
+ .step{align-items:flex-end;padding-bottom:6vh}.panel{width:100%;box-shadow:5px 5px 0 var(--ink)}
+ .scrim{background:linear-gradient(0deg,rgba(237,229,211,.92) 0,rgba(237,229,211,.5) 28%,rgba(237,229,211,0) 40%)}
+ .masthead{padding-right:150px}.lbl{font-size:13px}.step.spacer{padding-bottom:5vh}
+ .short,.sources{grid-template-columns:1fr}.sources ul{columns:1}
+ .ctl{top:78px;bottom:auto}.ctl.hinted span{display:none}.snd{top:30px;right:40px}
+ .name{z-index:3}}
+@media (max-width:600px){.masthead p{display:none}.masthead{padding-right:var(--edge)}}
+
+.sources details{margin:0}.sources summary{cursor:pointer;color:var(--ink);font-weight:600;margin-bottom:10px}
+.sources ul{columns:1}.sources p{margin:12px 0 0}
+</style></head><body>
+<canvas class="space" aria-hidden="true"></canvas><div class="scrim" aria-hidden="true"></div>
+<button type="button" class="snd" data-snd aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Sound</span></button>
+<span class="mark tl"><i></i></span><span class="mark tr"><i></i></span><span class="mark bl"><i></i></span><span class="mark br"><i></i></span>
+<div class="lbls" aria-hidden="true"></div>
+<div class="ctl" data-ctl><span>Drag to turn</span><button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div>
+<header class="masthead"><a class="brand" href="../index.html">What If It Hit</a><p>Asteroids passing Earth this week, from NASA/JPL's close-approach data</p></header>
+
+<main class="story">
+<section class="step hero" id="s0" data-step aria-labelledby="name"><div>
+ <h1 class="name" id="name"><span>2026</span><span>XN7</span></h1>
+ <p class="when">2026 XN7 <span data-verb>passed</span> Earth on 16 December 2026 at 21:44 UTC<span data-cd></span>, passing at 1.1 times the Moon's distance.</p>
+</div></section>
+
+<section class="step" id="s1" data-step><div class="panel">
+ <span class="no">The pass</span><h2 data-pass-h>How it passed</h2>
+ <div class="facts">
+  <div class="fact"><b>268,000 miles</b><span>closest distance from Earth, 431,000 km</span></div>
+  <div class="fact"><b>22,200 mph</b><span>speed relative to Earth, 35,700 km/h</span></div>
+  <div class="fact"><b>18–41 feet</b><span>wide (5.6 m to 13 m), estimated from its brightness</span></div>
+ </div>
+</div></section>
+
+<section class="step" id="s2" data-step><div class="panel">
+ <span class="no">The distance</span><h2>How close it comes</h2>
+ <p class="lead">Earth, the Moon's orbit and the asteroid's path, with the distances to scale.</p>
+ <p class="cap drawn">Earth and the Moon are drawn 10 times bigger than their true size so you can see them, and the asteroid far bigger still. The path is drawn straight through the closest point.</p>
+</div></section>
+
+<section class="step" id="s3" data-step><div class="panel">
+ <span class="no">The size</span><h2>How big it is</h2>
+ <p class="lead">NASA's database lists no measured size, so it comes from how bright the rock looks: about 18 to 41 feet (5.6 m to 13 m) wide. A dark rock has to be bigger to look this bright.</p>
+ <div class="slider"><label for="albedo" class="sr">How dark its surface is</label><input type="range" min="0" max="100" value="50" id="albedo" data-albedo>
+  <div class="ends" aria-hidden="true"><span>Darker surface, bigger rock</span><span>Brighter surface, smaller rock</span></div></div>
+ <p class="cap" aria-live="polite">2026 XN7 would be about <span data-size2></span>; the Chelyabinsk meteor was about 59 feet (18 m).<span class="drawn"> Drawn to the same scale: orange is 2026 XN7, ink is Chelyabinsk.</span></p>
+</div></section>
+
+<section class="step" id="s4" data-step><div class="panel">
+ <span class="no">The what-if</span><h2>If it hit</h2>
+ <p class="lead"><span data-wont>It didn't: this pass missed</span> Earth by 1.1 times the Moon's distance. But if a rock like it came straight in, it would arrive at 33,300 mph (53,600 km/h). A stony rock this size would most likely explode in the air, as the Chelyabinsk meteor, about 59 feet (18 m) wide, did in 2013, about 14 miles (23 km) up.</p>
+ <p class="lead">Across its likely sizes it would release 7.5 to 83 kilotons, about 0.5 to 5.6 Hiroshima bombs.</p>
+ <p class="now">At this size it would release <span data-energy></span>, about <span data-hiro></span> Hiroshima bombs.</p>
+ <canvas class="dots" data-dots role="img" aria-label="One dot for each Hiroshima bomb of energy"></canvas>
+ <div class="key"><span><i style="background:var(--orange)"></i>Each dot is a Hiroshima bomb (15 kilotons)</span><span><i style="background:var(--ink)"></i>Ink dots: the Chelyabinsk meteor, 2013, about 29 bombs (440 kilotons)</span><span><i style="background:rgba(31,27,24,.25)"></i>Faint dots: up to about 5.6 if it is a dark rock 41 feet (13 m) wide</span></div>
+ <p class="cap drawn">The path down to Earth is made up, to show the idea. The rock and Earth are not to scale.</p>
+</div></section>
+<section class="step spacer" id="s5" data-step><p class="imag drawn"><b>Imagined.</b> 2026 XN7 <span data-miss>missed</span> Earth by 1.1 times the Moon's distance.</p></section>
+</main>
+
+<div class="after"><div class="in">
+<a class="short" href="https://youtu.be/v-1_eUaloP4"><span style="color:var(--soft);font-size:16px">From our Shorts</span><strong>Watch the space rock that exploded over Russia with about 30 times Hiroshima's energy</strong></a>
+<footer class="sources"><h3>Where the numbers come from</h3><div><details><summary>How these numbers were worked out</summary><p>Size is estimated from brightness, because NASA&#x27;s database lists no measured size for this asteroid: a dark surface means a bigger rock, a bright one a smaller rock. Energy assumes solid rock and that all its motion turns into heat, light and shock.</p><ul><li>Constant in NASA&#x27;s size-from-brightness formula: 1329 kilometer (<a href="https://cneos.jpl.nasa.gov/tools/ast_size_est.html">source</a>)</li><li>Dark end of a typical range (reflects 5% of light): 0.05 (<a href="https://cneos.jpl.nasa.gov/tools/ast_size_est.html">source</a>)</li><li>Bright end of a typical range (reflects 25% of light): 0.25 (<a href="https://cneos.jpl.nasa.gov/tools/ast_size_est.html">source</a>)</li><li>Assumed bulk density of a rocky asteroid (the value Wiegert et al. 2025 used): 3000 kilogram / meter ** 3 (<a href="https://arxiv.org/abs/2506.11217">source</a>)</li><li>Earth&#x27;s escape speed (NASA Earth Fact Sheet): 11.186 kilometer / second (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">source</a>)</li><li>Average Earth to Moon distance (NASA Moon Fact Sheet): 384400 kilometer (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html">source</a>)</li><li>Yield of the Hiroshima bomb (US DOE / OSTI): 15 kiloton_TNT (<a href="https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm">source</a>)</li><li>Energy of the 2013 Chelyabinsk meteor airburst (NASA JPL): 440 kiloton_TNT (<a href="https://www.jpl.nasa.gov/news/additional-details-on-the-large-feb-15-fireball-over-russia/">source</a>)</li><li>Chelyabinsk meteoroid size (NASA CNEOS, &quot;about 18 meters&quot;): 18 meter (<a href="https://cneos.jpl.nasa.gov/news/fireball_130301.html">source</a>)</li><li>Chelyabinsk altitude of peak brightness (NASA CNEOS, &quot;23.3 km&quot;): 23.3 kilometer (<a href="https://cneos.jpl.nasa.gov/news/fireball_130301.html">source</a>)</li><li>Tunguska impactor size, small end (NASA): 50 meter (<a href="https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/">source</a>)</li><li>Tunguska impactor size, large end (NASA): 80 meter (<a href="https://www.nasa.gov/solar-system/tunguska-revisited-111-year-old-mystery-impact-inspires-new-more-optimistic-asteroid-predictions/">source</a>)</li><li>Closest distance of 2026 XN7 from Earth (NASA/JPL CAD): 0.00288105263767088 astronomical_unit (<a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">source</a>)</li><li>Speed of 2026 XN7 relative to Earth at closest approach (NASA/JPL CAD): 9.92192344362766 kilometer / second (<a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">source</a>)</li><li>Speed of 2026 XN7 relative to a massless Earth (NASA/JPL CAD): 9.82827085481403 kilometer / second (<a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">source</a>)</li><li>Brightness (absolute magnitude H) of 2026 XN7 (NASA/JPL CAD): 28.368 (<a href="https://ssd-api.jpl.nasa.gov/doc/cad.html">source</a>)</li></ul></details>
+<p>Not affiliated with or endorsed by NASA.</p></div></footer>
+</div></div>
+
+<script>
+// Sound effects, made in the browser with Web Audio (no audio files). Off until the reader turns it on.
+// Only building blocks live here; the 3D scene calls them at the exact moment each thing happens on screen.
+// Everything sits above ~150 Hz so laptop and phone speakers can play it.
+(() => {
+  const btn = document.querySelector('[data-snd]'), R = Math.random;
+  let ctx, out, verb, white, brown, on = false, gravelT = 0, lastTick = 0;
+  let humG, humF, grindG, grindF, roarG, roarF, roarP, hissG, dopG, dopF, dopP, dopO, dopO2;
+  const buf = (sec, fn) => { const n = ctx.sampleRate * sec, b = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { l = fn(i / n, l); d[i] = l; } } return b; };
+  const gain = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+  const filt = (type, f, q = 1) => { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; };
+  const send = (node, wet = .25) => { node.connect(out); if (wet) node.connect(gain(wet)).connect(verb); return node; };
+  const loop = b => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.start(); return s; };
+  const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+  const pan = v => { const p = ctx.createStereoPanner(); p.pan.value = v; return p; };
+  function burst(t, f, q, peak, len, pv = 0, wet = .15) { const s = ctx.createBufferSource(), g = gain(0); s.buffer = white;
+    s.connect(filt('bandpass', f, q)).connect(g).connect(pan(pv)); env(g, t, .001, peak, len); send(g, wet); s.start(t, R() * 1.5); s.stop(t + len + .05); }
+  function tone(t, f, type, peak, a, d, f2, pv = 0, wet = .3) { const o = ctx.createOscillator(), g = gain(0); o.type = type;
+    o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+    o.connect(g).connect(pan(pv)); env(g, t, a, peak, d); send(g, wet); o.start(t); o.stop(t + a + d + .05); }
+  function init() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    white = buf(2, () => R() * 2 - 1); brown = buf(3, (x, l) => (l + .02 * (R() * 2 - 1)) / 1.02);
+    for (let c = 0; c < 2; c++) { const d = brown.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= 3.5; }
+    const comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination); out = gain(0); out.connect(comp);
+    verb = ctx.createConvolver(); verb.buffer = buf(3.2, x => (R() * 2 - 1) * Math.pow(1 - x, 2.6)); verb.connect(out);
+    humF = filt('lowpass', 600, .7); humG = gain(.018); humF.connect(humG); send(humG, .4);
+    for (const [f, v] of [[110, .5], [164.8, .35], [220.6, .25], [329.6, .1]]) { const o = ctx.createOscillator(), g = gain(v), lfo = ctx.createOscillator(), lg = gain(v * .5);
+      o.type = 'triangle'; o.frequency.value = f; lfo.frequency.value = .06 + f / 3000; lfo.connect(lg).connect(g.gain); o.connect(g).connect(humF); o.start(); lfo.start(); }
+    grindF = filt('bandpass', 500, 1.1); grindG = gain(0); loop(brown).connect(grindF).connect(grindG); send(grindG, .1);
+    roarF = filt('lowpass', 300, .8); roarG = gain(0); roarP = pan(0); hissG = gain(0);
+    loop(brown).connect(roarF).connect(roarG).connect(roarP); loop(white).connect(filt('highpass', 2500, .7)).connect(hissG).connect(roarP); send(roarP, .25);
+    // the pass-by voice: a buzzy tone plus air, pitch and side set every frame by the rock
+    dopO = ctx.createOscillator(); dopO2 = ctx.createOscillator(); dopO.type = 'sawtooth'; dopO2.type = 'triangle';
+    dopF = filt('lowpass', 1300, .9); dopG = gain(0); dopP = pan(0); const air = gain(.6);
+    dopO.connect(dopF); dopO2.connect(dopF); loop(white).connect(filt('bandpass', 1100, 1.3)).connect(air).connect(dopG);
+    dopF.connect(dopG).connect(dopP); send(dopP, .3); dopO.start(); dopO2.start();
+  }
+  const S = window.SFX = {
+    key(pv) { if (!on) return; burst(ctx.currentTime, 2800 + R() * 1600, 5, .5, .016, pv, .05); },
+    ding() { if (!on) return; tone(ctx.currentTime, 1760, 'sine', .12, .003, .2, 0, 0, .25); },
+    ping(pv) { if (!on) return; const t = ctx.currentTime; tone(t, 1320, 'sine', .3, .004, 1.1, 0, pv, .8);
+      tone(t + .38, 1320, 'sine', .1, .004, .8, 0, -pv, .8); tone(t + .76, 1320, 'sine', .04, .004, .6, 0, pv, .8); },
+    doppler(g, f, pv) { if (!on) return; const t = ctx.currentTime; dopG.gain.setTargetAtTime(g, t, .06);
+      dopO.frequency.setTargetAtTime(f, t, .06); dopO2.frequency.setTargetAtTime(f * 1.5, t, .06); dopP.pan.setTargetAtTime(pv, t, .06); },
+    knock(pv) { if (!on) return; const t = ctx.currentTime; tone(t, 460, 'sine', .7, .003, .25, 330, pv, .3); burst(t, 1800, 2.5, .5, .035, pv, .2);
+      tone(t, 190, 'triangle', .35, .003, .3, 140, pv, .2); },
+    roar(lv, pv) { if (!on) return; const t = ctx.currentTime; roarG.gain.setTargetAtTime(lv * .3, t, .1); roarF.frequency.setTargetAtTime(250 + 2600 * lv, t, .1);
+      hissG.gain.setTargetAtTime(lv * .035, t, .1); roarP.pan.setTargetAtTime(pv, t, .1); },
+    grind(spin) { if (!on) return; const t = ctx.currentTime; grindG.gain.setTargetAtTime(Math.min(.35, spin * 5), t, .06); grindF.frequency.setTargetAtTime(350 + Math.min(1500, spin * 9000), t, .08);
+      if (spin > .004) { if (gravelT < t) gravelT = t; while (gravelT < t + .1) { gravelT += (.5 + R()) / (spin * 900);
+        burst(gravelT, 1500 + R() * 3500, 3, .04 + R() * Math.min(.25, spin * 2.5), .005 + R() * .008, R() * .6 - .3, .05); } } },
+    hum(p) { if (!on) return; const t = ctx.currentTime; humF.frequency.setTargetAtTime(450 + p * 110, t, .8); humG.gain.setTargetAtTime(p > 4.8 ? .006 : .018, t, .8); },
+    twinkle(f, pv) { if (!on) return; tone(ctx.currentTime, f, 'sine', .06, .01, 1.6, 0, pv, .9); },
+    impact(pv = 0) { if (!on) return; const t = ctx.currentTime;
+      burst(t, 3000, .6, .9, .05, pv, .3);
+      const s = ctx.createBufferSource(), g = gain(0), lp = filt('lowpass', 5000, .7), ws = ctx.createWaveShaper(); s.buffer = brown;
+      lp.frequency.setValueAtTime(5000, t); lp.frequency.exponentialRampToValueAtTime(180, t + 2.2);
+      ws.curve = new Float32Array(256).map((_, i) => Math.tanh((i / 127.5 - 1) * 3));
+      s.connect(lp).connect(ws).connect(g); env(g, t, .008, 1.1, 2.6); send(g, .6); s.start(t); s.stop(t + 3);
+      tone(t, 180, 'sawtooth', .35, .005, 1.4, 50, pv, .5);
+      for (let i = 0; i < 46; i++) { const d = t + .25 + Math.pow(R(), 1.7) * 3.2;
+        burst(d, 1200 + R() * 4000, 3, .04 + R() * .12 * (1 - (d - t) / 3.6), .01 + R() * .02, R() * 1.6 - .8, .4); } },
+    tick(frac) { if (!on) return; const t = ctx.currentTime; if (t - lastTick < .03) return; lastTick = t; tone(t, 520 + 1500 * frac, 'triangle', .12, .002, .05, 0, 0, .1); },
+    zoom(dir) { if (!on) return; const t = ctx.currentTime, s = ctx.createBufferSource(), bp = filt('bandpass', 800, 4), g = gain(0); s.buffer = white;
+      bp.frequency.setValueAtTime(dir > 0 ? 700 : 3200, t); bp.frequency.exponentialRampToValueAtTime(dir > 0 ? 3200 : 700, t + .22);
+      s.connect(bp).connect(g); env(g, t, .02, .22, .22); send(g, .1); s.start(t); s.stop(t + .3); },
+  };
+  btn.addEventListener('click', () => { if (!ctx) init(); on = !on; if (on) ctx.resume();
+    out.gain.setTargetAtTime(on ? .85 : 0, ctx.currentTime, .2); btn.setAttribute('aria-pressed', on);
+    if (on) { const t = ctx.currentTime + .05; tone(t, 660, 'sine', .12, .01, .6, 0, -.2, .6); tone(t + .12, 990, 'sine', .1, .01, .8, 0, .2, .6); } });
+})();
+</script>
+
+<script id="calc">
+const D = window.D = {"name": "2026 XN7", "dist": 0.00288105263767088, "when": "2026-12-16T21:44:00Z", "h": 28.368, "diam": null, "sizeConst": 1329000.0, "aDark": 0.05, "aBright": 0.25, "density": 3000.0, "vimp": 14890.315778907676, "hiroKt": 15.0, "chelKt": 440.0, "ldText": "1.1", "scale": 10};
+const FT = 3.28084, KT = 4.184e12;
+const sig = (x, n = 2) => Number(x.toPrecision(n)).toLocaleString('en-US');
+const size = window.size = p => D.diam ? D.diam : D.sizeConst / Math.sqrt(p) * Math.pow(10, -D.h / 5);   // metres
+const energyKt = d => { const r = d / 2, m = D.density * 4 / 3 * Math.PI * r ** 3; return .5 * m * D.vimp ** 2 / KT; };
+const fmtE = kt => kt < 1000 ? sig(kt) + ' kilotons' : sig(kt / 1000) + ' megatons';
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+const albedo = () => D.diam ? D.aDark : D.aDark + (D.aBright - D.aDark) * (+$('[data-albedo]').value / 100);
+// energy dots: one per Hiroshima bomb, Chelyabinsk's share in ink, faint ones up to the darkest-rock case
+const dots = $('[data-dots]'), dctx = dots.getContext('2d');
+const MAXH = Math.max(1, Math.ceil(energyKt(size(D.aDark)) / D.hiroKt)), CHEL = Math.round(D.chelKt / D.hiroKt);
+let shown = 0, target = 0, raf = 0;
+function drawDots(){ const dpr = Math.min(devicePixelRatio, 2), w = dots.clientWidth;
+  const cols = Math.max(20, Math.floor(w / Math.max(4, Math.min(13, Math.sqrt(w * Math.min(260, w * .4) / MAXH)))));
+  const rows = Math.ceil(MAXH / cols), cell = w / cols; dots.width = w * dpr; dots.height = rows * cell * dpr; dots.style.height = rows * cell + 'px';
+  dctx.setTransform(dpr, 0, 0, dpr, 0, 0); dctx.clearRect(0, 0, w, rows * cell);
+  for (let i = 0; i < MAXH; i++) { const x = (i % cols + .5) * cell, y = (Math.floor(i / cols) + .5) * cell, on = i < shown;
+    dctx.beginPath(); dctx.arc(x, y, on ? cell * .36 : cell * .2, 0, 7);
+    dctx.fillStyle = on ? (i < CHEL ? '#1F1B18' : '#FF6C2F') : 'rgba(31,27,24,.24)'; dctx.fill(); } }
+function animateDots(){ cancelAnimationFrame(raf); const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = () => { const d = target - shown; shown = reduce || Math.abs(d) < 2 ? target : shown + Math.sign(d) * Math.ceil(Math.abs(d) * .18);
+    drawDots(); if (shown !== target) raf = requestAnimationFrame(step); }; step(); }
+const sl = $('[data-albedo]');
+function update(){ const d = size(albedo()), kt = energyKt(d);
+  $('[data-size2]').textContent = sig(d * FT) + ' feet (' + sig(d) + ' metres)';
+  $('[data-energy]').textContent = fmtE(kt); $('[data-hiro]').textContent = sig(kt / D.hiroKt);
+  sl.setAttribute('aria-valuetext', sig(d) + ' metres wide, ' + fmtE(kt));
+  target = Math.round(kt / D.hiroKt); animateDots(); }
+sl.addEventListener('input', update); addEventListener('resize', drawDots); update();
+// the wording follows the clock: before the pass and after it
+function tense(){ let ms = Date.parse(D.when) - Date.now(); const past = ms < 0; ms = Math.abs(ms);
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  const t = [[d, 'day'], [h, 'hour'], [m, 'minute']].filter(([n]) => n).map(([n, u]) => n + ' ' + u + (n === 1 ? '' : 's')).slice(0, 2).join(' ') || 'under a minute';
+  $('[data-cd]').textContent = past ? ', ' + t + ' ago' : ', in ' + t;
+  $('[data-verb]').textContent = past ? 'passed' : 'will pass';
+  $('[data-pass-h]').textContent = past ? 'How it passed' : 'Passing by';
+  $('[data-wont]').textContent = past ? "It didn't: this pass missed" : "It won't: this pass misses";
+  $('[data-miss]').textContent = past ? 'missed' : 'misses'; }
+tense(); setInterval(tense, 15000);
+// the big numbers type out on screen; screen readers get the whole value at once
+document.querySelectorAll('.fact b').forEach(b => { const s = document.createElement('span'); s.className = 'sr'; s.textContent = b.textContent; b.after(s); b.setAttribute('aria-hidden', 'true'); });
+// the Sound and zoom buttons step aside while a card passes under them (phones), and come back after
+const panels = [...document.querySelectorAll('.panel')], floats = [...document.querySelectorAll('[data-snd],[data-ctl]')];
+function underCheck(){ for (const f of floats) { const a = f.getBoundingClientRect();
+  f.classList.toggle('under', panels.some(p => { const b = p.getBoundingClientRect(); return b.top < a.bottom + 8 && b.bottom > a.top - 8 && b.left < a.right && b.right > a.left; })); } }
+addEventListener('scroll', underCheck, {passive: true}); addEventListener('resize', underCheck); underCheck();
+// "Drag to turn" shows for a few seconds on the first visit, then (on phones) only the buttons stay
+const ctl = $('[data-ctl]'); try { if (localStorage.getItem('cc-hint')) ctl.classList.add('hinted'); else { localStorage.setItem('cc-hint', '1'); setTimeout(() => ctl.classList.add('hinted'), 4000); } } catch (e) { setTimeout(() => ctl.classList.add('hinted'), 4000); }
+</script>
+
+<script type="importmap">{"imports":{"three":"../assets/vendor/three-0.160.0/three.module.min.js",
+ "three/addons/":"../assets/vendor/three-0.160.0/addons/"}}</script>
+<script type="module">
+// any failure to start the 3D falls back to the plain page (class "nogl"), which still has every fact
+const nogl = e => { document.documentElement.classList.add('nogl'); console.warn('3D off:', e && e.message); };
+let THREE, GLTFLoader;
+try { THREE = await import('three'); ({GLTFLoader} = await import('three/addons/loaders/GLTFLoader.js')); } catch (e) { nogl(e); throw e; }
+THREE.ColorManagement.enabled = false;
+const D = window.D, LDS = D.dist * 149597870.7 / 384400;
+const INK = new THREE.Color('#1F1B18'), ORANGE = new THREE.Color('#FF6C2F'), PAPER = new THREE.Color('#EDE5D3');
+const dpr = Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2), REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sig = x => Number(x.toPrecision(2)).toLocaleString('en-US');
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x * x * (3 - 2 * x);
+
+// ---- riso plates (same look as v2): orange or ink fill, ink halftone printed out of register
+const LIGHT = 'vec3 L = normalize(vec3(-.55,.65,.55));';
+const VERT = `uniform vec2 shift; uniform vec2 res; varying vec3 vN;
+  void main(){ vN = normalize(normalMatrix * normal); vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.);
+  p.xy += shift / res * 2. * p.w; gl_Position = p; }`;
+const RES = {value: new THREE.Vector2(1, 1)};
+function plates(base, cell, shift) {
+  const op = {value: 1};
+  const fill = new THREE.ShaderMaterial({uniforms: {base: {value: base}, paper: {value: PAPER}, op,
+      shift: {value: new THREE.Vector2(...shift).multiplyScalar(dpr)}, res: RES}, transparent: true,
+    vertexShader: VERT, fragmentShader: `uniform vec3 base; uniform vec3 paper; uniform float op; varying vec3 vN;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+    void main(){ ${LIGHT} float l = clamp(dot(normalize(vN),L),0.,1.);
+      vec3 c = mix(base, paper, smoothstep(.75,1.,l)*.55);
+      c = mix(c, paper, step(.93, h(floor(gl_FragCoord.xy/1.5))) * .35);
+      if (op < .02) discard; gl_FragColor = vec4(c, op); }`});
+  const ink = new THREE.ShaderMaterial({uniforms: {ink: {value: INK}, cell: {value: cell*dpr}, op,
+      shift: {value: new THREE.Vector2(0, 0)}, res: RES}, transparent: true, depthWrite: false,
+    vertexShader: VERT, fragmentShader: `uniform vec3 ink; uniform float cell; uniform float op; varying vec3 vN;
+    void main(){ ${LIGHT} float l = clamp(dot(normalize(vN),L),0.,1.);
+      float a = .785; mat2 R = mat2(cos(a),-sin(a),sin(a),cos(a));
+      vec2 g = fract(R * gl_FragCoord.xy / cell) - .5; float r = pow(1.-l, .8) * .62;
+      float m = (1. - smoothstep(r - .07, r + .07, length(g))) * op;
+      if (m < .02) discard; gl_FragColor = vec4(ink, m); }`});
+  return {fill, ink, op};
+}
+function body(geo, base, cell = 5, shift = [2, -1.5]) {
+  const p = plates(base, cell, shift), g = new THREE.Group();
+  const a = new THREE.Mesh(geo, p.fill), b = new THREE.Mesh(geo, p.ink); b.renderOrder = 1;
+  g.add(a, b); g.userData.op = p.op; return g;
+}
+const setOp = (g, x) => { g.userData.op.value = x; g.visible = x > .03; };
+
+// ---- renderer, one scene for the whole page; world unit = this pass's closest distance
+const canvas = document.querySelector('canvas.space');
+let r;
+try { r = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); } catch (e) { nogl(e); throw e; }
+r.setPixelRatio(dpr);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .001, 200);
+const E = 6371 / 384400 * D.scale / LDS, MO = 1 / LDS, MR = 1737 / 384400 * D.scale / LDS;   // Earth, Moon orbit, Moon radius (x10)
+const S = Math.max(1.15, 2.5 / LDS), C = V(0, 0, -1);                              // half path, closest point
+const path = k => V(-S + 2 * S * k, 0, -1);
+
+const dashed = (pts, color, dash, gap, op = 1) => { const m = new THREE.LineDashedMaterial({color, dashSize: dash, gapSize: gap, transparent: true, opacity: op});
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m); l.computeLineDistances(); l.userData.base = op; scene.add(l); return l; };
+const lineOp = (l, x) => { l.material.opacity = l.userData.base * x; l.visible = x > .01; };
+
+// printed "stars": ink specks scattered in a shell around everything, for depth as the camera moves
+const STARS = new Float32Array(900 * 3);
+{ const n = 900, pos = STARS, rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+  for (let i = 0; i < n; i++) { const u = rnd() * 2 - 1, t = rnd() * 6.283, rr = (3 + rnd() * 9) * Math.max(1, S);
+    pos.set([Math.sqrt(1 - u*u) * Math.cos(t) * rr, u * rr * .6, Math.sqrt(1 - u*u) * Math.sin(t) * rr - 1], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({color: INK, size: 2.2 * dpr, sizeAttenuation: false, transparent: true, opacity: .3}))); }
+
+const earth = body(new THREE.SphereGeometry(E, 96, 64), INK, 4.5, [1.5, -1]); scene.add(earth);
+const moon = body(new THREE.SphereGeometry(MR, 48, 32), INK, 4, [1, -1]); scene.add(moon);
+const orbit = dashed(new THREE.EllipseCurve(0, 0, MO, MO).getPoints(240).map(p => V(p.x, 0, p.y)), INK, MO * .045, MO * .035);
+const track = dashed([path(0), path(1)], ORANGE, .03, .02);
+const reach = dashed([V(0, 0, 0), C], INK, .012, .012, .55);
+// the made-up "if it hit" path: from the closest point, curving down onto Earth's surface
+const HIT = V(-.35, .55, -1).normalize().multiplyScalar(E);
+const hitCurve = new THREE.QuadraticBezierCurve3(C.clone(), V(-.1, E * 6, -.35), HIT.clone());
+const hitLine = dashed(hitCurve.getPoints(120), ORANGE, E * .25, E * .18);
+
+// burst: an orange halftone disc lying on the surface where the made-up path lands
+const burst = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShaderMaterial({transparent: true, depthWrite: false, depthTest: false,
+  uniforms: {c: {value: ORANGE}, k: {value: 0}, cell: {value: 7 * dpr}}, side: THREE.DoubleSide,
+  vertexShader: 'varying vec2 vU; void main(){ vU = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `uniform vec3 c; uniform float k; uniform float cell; varying vec2 vU;
+    void main(){ float d = length(vU); if (d > 1.) discard; vec2 g = fract(gl_FragCoord.xy / cell) - .5;
+      float r = (1. - d) * .7 * k; if (length(g) > r) discard; gl_FragColor = vec4(c, 1.); }`}));
+burst.position.copy(HIT.clone().multiplyScalar(1.002)); burst.lookAt(HIT.clone().multiplyScalar(2)); burst.renderOrder = 3; scene.add(burst);
+
+// labels: real text in the page, placed on their 3D point every frame, kept inside the screen
+const labels = [], lbls = document.querySelector('.lbls');
+function label(txt, pos, shots, wrap = false) { const el = document.createElement('span'); el.className = 'lbl' + (wrap ? ' wrap' : ''); el.textContent = txt;
+  lbls.append(el); labels.push({el, pos, shots}); }
+label('Earth', V(0, -E * 1.9, 0), [1]); label('Earth', V(0, 0, E * 2.4 + .03), [2]);
+label("Moon's orbit", V(MO * 1.05 + .1, 0, -MO * .2), [2]);
+label(D.name + "'s path", V(-S * .42, 0, -1.07), [2]);
+label(D.ldText + " times the Moon's distance", V(.2, 0, -.55), [2], true);
+label('If it hit', hitCurve.getPoint(.45).add(V(E * 1.2, E * .4, 0)), [4]);
+
+// rocks: the asteroid (detailed model) and the Chelyabinsk meteor beside it
+const load = u => new GLTFLoader().loadAsync(u).then(g => { let geo; g.scene.traverse(o => { if (o.isMesh) geo = o.geometry; }); return geo; });
+let geoRock, geoChel;
+try { [geoRock, geoChel] = await Promise.all([load('../assets/rock-3.glb'), load('../assets/rock-1.glb')]); } catch (e) { nogl(e); throw e; }
+const spin = new THREE.Group(); scene.add(spin);            // drag turns this
+const rock = body(geoRock, ORANGE, 5.5, [3, -2.2]); rock.rotation.set(.4, .6, .1); spin.add(rock);
+const chel = body(geoChel, INK, 5.5, [2.5, -2]); chel.rotation.set(1.2, .4, 0); scene.add(chel);
+// the detailed rock (about 3 times the size) only on wide screens, swapped in when it arrives
+if (innerWidth > 820) load('../assets/rock-3-hd.glb').then(g => rock.children.forEach(m => m.geometry = g)).catch(() => {});
+
+// ---- the five shots. Each says where the rock is, how big it is drawn, where the camera sits.
+const slider = document.querySelector('[data-albedo]'), dMax = window.size(D.aDark);
+const dNow = () => window.size(D.aDark + (D.aBright - D.aDark) * (+slider.value / 100));
+const away = p => p.clone().sub(V(0, 0, 0)).normalize();
+// shot 2 runs the flyby for real: the rock sails along its path, again and again
+let kA = .2, prevKA = .2;
+const HD = HIT.clone().normalize(), TAN = V(1, 0, 0).sub(HD.clone().multiplyScalar(HD.x)).normalize();
+const hitCam = n => HD.clone().multiplyScalar(n * E * .8).add(TAN.clone().multiplyScalar(n * E * .6)).add(V(0, E * 1.2, 0));
+// on narrow screens each shot also says how far to pull back (mz) and how far to lift the action above the card (my)
+let ASP = 1;
+const pull = k => Math.max(1, k / ASP);
+const SHOTS = [
+  () => { const p = path(.08), R = .045; return {rock: p, R, cam: p.clone().add(V(0, R * .5, R * 6.2)), look: p, side: .2, mz: pull(.85), my: .27}; },
+  () => { const p = path(.2), R = .014, b = away(p), side = V(-b.z, 0, b.x); return {rock: p, R,
+          cam: p.clone().add(b.multiplyScalar(.11)).add(side.multiplyScalar(.022)).add(V(0, .012, 0)), look: p.clone().lerp(V(0, 0, 0), .6), side: .1, mz: pull(.75), my: .25}; },
+  () => { const p = path(REDUCE ? .5 : kA), R = Math.max(.04, .1 / LDS), f = Math.max(1, S / 1.15);
+          return {rock: p, R, cam: V(.05 * f, 1.5 * f, 1.05 * f), look: V(0, 0, -.47), side: .16, mz: pull(1.1), my: .27}; },
+  () => { const R = .02 * dNow() / dMax; return {rock: C, R, cam: C.clone().add(V(.012, .006, .17)), look: C.clone().add(V(.012, 0, 0)), side: .2, mz: pull(.85), my: .26}; },
+  () => { const p = hitCurve.getPoint(.9), R = E * .14; return {rock: p, R, cam: hitCam(9), look: p.clone().lerp(HIT, .6), side: .26, mz: pull(.9), my: .24}; },
+  () => { const p = hitCurve.getPoint(.992), R = E * .14; return {rock: p, R, cam: hitCam(7), look: HIT.clone().multiplyScalar(.6), side: .22, mz: pull(.9), my: .2}; },
+];
+// how much each part of the scene shows in each shot
+const SHOW = {
+  earth: [.15, 1, 1, 0, 1, 1], moon: [.15, 1, 1, 0, 0, 0], orbit: [0, .8, 1, 0, 0, 0], track: [0, .7, 1, 0, 0, 0], reach: [0, 0, 1, 0, 0, 0],
+  chel: [0, 0, 0, 1, 0, 0], hit: [0, 0, 0, 0, 1, 1], burst: [0, 0, 0, 0, 0, 1], rock: [1, 1, 1, 1, 1, 0], ctl: [1, 0, 0, 1, 0, 0],
+};
+
+// scroll position -> a shot number with a fraction; each shot holds while its panel is centred
+const steps = [...document.querySelectorAll('[data-step]')];
+function where() {
+  const c = innerHeight / 2, mids = steps.map(s => { const b = s.getBoundingClientRect(); return b.top + b.height / 2; });
+  if (c <= mids[0]) return 0;
+  for (let i = 0; i < mids.length - 1; i++) if (c < mids[i + 1]) {
+    const f = (c - mids[i]) / (mids[i + 1] - mids[i]); return i + ease(clamp((f - .18) / .64)); }
+  return mids.length - 1;
+}
+const mixv = (a, b, t) => a.clone().lerp(b, t);
+const at = (arr, p) => { const i = Math.floor(p), t = p - i; return arr[Math.min(i, arr.length - 1)] * (1 - t) + arr[Math.min(i + 1, arr.length - 1)] * t; };
+
+// drag to spin (anywhere in the story except on a panel or control); + and - to zoom
+let zoom = 1, vx = 0, vy = 0, drag = null;
+const story = document.querySelector('.story'), ctl = document.querySelector('[data-ctl]');
+story.addEventListener('pointerdown', e => { if (e.target.closest('.panel,a,input,button')) return;
+  drag = {x: e.clientX, y: e.clientY}; story.classList.add('drag'); story.setPointerCapture(e.pointerId); });
+story.addEventListener('pointermove', e => { if (!drag) return; vx = (e.clientX - drag.x) * .008; vy = (e.clientY - drag.y) * .008; drag = {x: e.clientX, y: e.clientY}; });
+const end = () => { drag = null; story.classList.remove('drag'); };
+story.addEventListener('pointerup', end); story.addEventListener('pointercancel', end);
+document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => { zoom = clamp(zoom * (b.dataset.zoom > 0 ? .8 : 1.25), .45, 1.6); window.SFX?.zoom(b.dataset.zoom > 0 ? 1 : -1); }));
+slider.addEventListener('input', () => window.SFX?.tick(+slider.value / 100));
+const qx = new THREE.Quaternion(), qy = new THREE.Quaternion(), right = V(1, 0, 0), up = V(0, 1, 0);
+
+let zNow = 1, last = performance.now(), pS = null;
+let w2 = 0, passFade = 1, ringT = -1e9, ringLeft = 0, popped = false, popT = -1e9, armed = true, sparkT = 0, flashT = -1e9, typed = false, typing = false;
+const lastRock = V(0, 0, 0);
+const popScale = t => { const u = (t - popT) / 340; if (u >= 1) return 1; if (u <= 0) return 0; const q = u - 1; return 1 + 2.7 * q ** 3 + 1.7 * q ** 2; };
+// radar ring at the closest point
+const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0, 0, 1, 1).getPoints(96).map(q => V(q.x, 0, q.y))),
+  new THREE.LineBasicMaterial({color: ORANGE, transparent: true, opacity: 0})); ring.position.copy(C); ring.visible = false; scene.add(ring);
+// one star that lights up for a twinkle
+const flash = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(3), 3)),
+  new THREE.PointsMaterial({color: INK, size: 2 * dpr, sizeAttenuation: false, transparent: true, opacity: 0, depthTest: false})); flash.visible = false; flash.renderOrder = 6; scene.add(flash);
+// the facts print one character at a time
+const facts = [...document.querySelectorAll('.fact b')], full = facts.map(f => f.textContent);
+if (!REDUCE) facts.forEach(f => f.textContent = '');
+function typeFacts() { typing = true; let i = 0, c = 0; const step = () => {
+    if (i >= facts.length) { typing = false; return; }
+    c++; facts[i].textContent = full[i].slice(0, c); if (full[i][c - 1] !== ' ') window.SFX?.key(-.55 + i * .08);
+    if (c >= full[i].length) { window.SFX?.ding(); i++; c = 0; setTimeout(step, 160); } else setTimeout(step, 14 + Math.random() * 12); };
+  step(); }
+const scrim = document.querySelector('.scrim'), after = document.querySelector('.after');
+function frame(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  const w = innerWidth, h = innerHeight, narrow = w <= 820; ASP = w / h; if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) r.setSize(w, h, false);
+  RES.value.set(w * dpr, h * dpr);
+  const pT = where(); pS = pS === null ? pT : pS + (pT - pS) * (1 - Math.exp(-dt * (REDUCE ? 30 : 3.2)));
+  if (Math.abs(pT - pS) < 1e-4) pS = pT;
+  const p = pS, i = Math.min(Math.floor(p), SHOTS.length - 1), k = p - i;
+  w2 = clamp(1 - Math.abs(p - 2) * 2); prevKA = kA;
+  if (w2 > 0) { if (!REDUCE) { kA += dt / 7.5; if (kA > .95) { kA = .05; prevKA = .05; } } } else { kA = .2; prevKA = .2; }
+  passFade = clamp((.95 - kA) / .07) * clamp((kA - .05) / .07 + (kA < .25 && p < 2 ? 1 : 0));
+  ringLeft = clamp(1 - (t - ringT) / 1400);
+  const A = SHOTS[i](), B = SHOTS[Math.min(i + 1, SHOTS.length - 1)]();
+  const look = mixv(A.look, B.look, k);
+  zNow += (zoom - zNow) * Math.min(1, dt * 8);
+  const zf = 1 + (zNow - 1) * at(SHOW.ctl, p);
+  const mz = narrow ? A.mz * (1 - k) + B.mz * k : 1;
+  // blend the camera's distance on a log scale, so a move between a wide shot and a close one takes the same time as any other
+  const oA = A.cam.clone().sub(A.look), oB = B.cam.clone().sub(B.look), lA = oA.length(), lB = oB.length();
+  const off = oA.normalize().lerp(oB.normalize(), k).normalize().multiplyScalar(lA ** (1 - k) * lB ** k);
+  const camPos = look.clone().add(off.multiplyScalar(zf * mz));
+  cam.position.copy(camPos); cam.lookAt(look);
+  const dist = camPos.distanceTo(look); cam.near = dist * .01; cam.far = dist * 60 + 30;
+  // frame the action to the right on wide screens (text sits left), higher up on narrow ones
+  cam.aspect = w / h; const side = (A.side * (1 - k) + B.side * k);
+  if (!narrow) cam.setViewOffset(w, h, -side * w, 0, w, h); else cam.setViewOffset(w, h, 0, h * (A.my * (1 - k) + B.my * k), w, h);
+  cam.updateProjectionMatrix();
+  // rock: position, drawn size, spin (drag, then a slow drift)
+  spin.position.copy(mixv(A.rock, B.rock, k)); spin.scale.setScalar(A.R * (1 - k) + B.R * k);
+  if (!drag) { vx *= .94; vy *= .94; if (!REDUCE) vx += (.0025 - vx) * .02; }
+  qy.setFromAxisAngle(up, vx); qx.setFromAxisAngle(right.copy(V(1, 0, 0)).applyQuaternion(cam.quaternion), vy);
+  spin.quaternion.premultiply(qy).premultiply(qx);
+  if (drag) { vx *= .5; vy *= .5; }
+  // Chelyabinsk beside the rock, same scale
+  const Rr = spin.scale.x, d = dNow(), Rc = Rr * 18 / d;
+  chel.position.copy(spin.position).add(V(Rr * 1.15 + Rc + Rr * .25, 0, 0)); chel.scale.setScalar(Rc * popScale(t));
+  if (!REDUCE) chel.rotation.y -= .004;
+  moon.position.set(Math.cos(t / 24000) * MO, 0, -Math.sin(t / 24000) * MO);
+  if (!REDUCE) earth.rotation.y = t / 30000;
+  setOp(earth, at(SHOW.earth, p)); setOp(moon, at(SHOW.moon, p)); setOp(chel, popped ? at(SHOW.chel, p) : 0); setOp(rock, at(SHOW.rock, p) * (1 - w2 * (1 - passFade)));
+  lineOp(orbit, at(SHOW.orbit, p)); lineOp(track, at(SHOW.track, p)); lineOp(reach, Math.min(1.8, at(SHOW.reach, p) * (1 + .8 * ringLeft))); lineOp(hitLine, at(SHOW.hit, p));
+  const bk = at(SHOW.burst, p); burst.material.uniforms.k.value = bk; burst.scale.setScalar(E * (.15 + .45 * bk)); burst.visible = bk > .01;
+  for (const L of labels) { const o = Math.max(0, ...L.shots.map(n => 1 - Math.abs(p - n) * 1.6)), v = L.pos.clone().project(cam);
+    if (o < .01 || v.z > 1) { L.el.style.opacity = 0; continue; }
+    const bw = L.el.offsetWidth, bh = L.el.offsetHeight, x = clamp((v.x + 1) / 2 * w - bw / 2, 12, w - bw - 12), y = clamp((1 - v.y) / 2 * h - bh / 2, 12, h - bh - 12);
+    L.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; L.el.style.opacity = o.toFixed(3); }
+  ctl.classList.toggle('off', at(SHOW.ctl, p) < .5);
+  scrim.style.opacity = clamp(p * 1.4).toFixed(3);
+  // sound: each shot plays its own effect on arrival; roar and grind follow the action
+  const SFX = window.SFX, panOf = v => clamp(v.clone().project(cam).x, -1, 1) * .85;
+  // shot 1: the three facts type themselves out, a key click per character
+  if (!REDUCE) { if (p > .4 && !typed) { typed = true; typeFacts(); } if (p < .25 && typed && !typing) { typed = false; facts.forEach(f => f.textContent = ''); } }
+  // shot 2: the pass. Doppler voice follows the rock; a radar ring and ping as it crosses the closest point
+  if (w2 > .5 && kA > .499 && prevKA <= .499) { ringT = t; SFX?.ping(panOf(C)); }
+  const rel = kA - .5;
+  SFX?.doppler(w2 * passFade * (.006 + .04 * Math.exp(-((rel * 4) ** 2))), 430 * (1 - .22 * Math.tanh(rel * 5)), panOf(spin.position));
+  ring.visible = ringLeft > 0; ring.scale.setScalar(.02 + .3 * (1 - ringLeft)); ring.material.opacity = ringLeft * w2;
+  // shot 3: Chelyabinsk pops in beside the rock with a knock
+  if (p > 2.75 && !popped) { popped = true; popT = t; SFX?.knock(panOf(chel.position)); } if (p < 2.4) popped = false;
+  // shots 3-5: the roar follows the rock itself: how fast it moves and how close to Earth it is
+  const moved = spin.position.distanceTo(lastRock) / Math.max(dt, 1e-3) / E; lastRock.copy(spin.position);
+  const nearE = clamp(1 - spin.position.length() / (14 * E));
+  SFX?.roar(p > 3 && armed ? Math.pow(nearE, .7) * clamp(moved / 3) : 0, panOf(spin.position));
+  // impact: the burst and the boom together
+  if (p > 4.75 && armed) { armed = false; SFX?.impact(panOf(HIT)); } if (p < 4.3) armed = true;
+  // twinkles: a real star on screen brightens as its note sounds
+  if (p < 2.6 && t > sparkT) { sparkT = t + 1400 + Math.random() * 2600;
+    for (let n = 0; n < 25; n++) { const j = Math.floor(Math.random() * 900), v = V(STARS[j*3], STARS[j*3+1], STARS[j*3+2]).project(cam);
+      if (v.z < 1 && Math.abs(v.y) < .9 && v.x > -.05 && v.x < .95) { flash.position.set(STARS[j*3], STARS[j*3+1], STARS[j*3+2]); flashT = t;
+        SFX?.twinkle(2200 + (v.y + 1) * 1400, v.x * .85); break; } } }
+  const fa = (t - flashT) / 1600; flash.visible = fa >= 0 && fa < 1;
+  if (flash.visible) { flash.material.size = (2.2 + 7 * Math.sin(Math.PI * Math.min(1, fa * 2.2)) * (1 - fa)) * dpr; flash.material.opacity = .9 * (1 - fa); }
+  SFX?.grind(drag ? Math.hypot(vx, vy) : 0); SFX?.hum(p);
+  if (after.getBoundingClientRect().top > 0) r.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
